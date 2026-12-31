@@ -251,16 +251,6 @@ section{position:relative;z-index:1}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip{position:fixed;top:-200px;left:var(--pad);z-index:100;padding:14px 24px;background:var(--accent);color:#FFFFFF;border-radius:0;font:500 10.5px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;transition:top .35s cubic-bezier(.16,1,.3,1)}
 .skip:focus{top:calc(18px + env(safe-area-inset-top,0px));outline:1.5px solid #FFFFFF;outline-offset:3px}
-#logoTool{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:200;display:flex;align-items:center;gap:10px;padding:8px 10px;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center;background:rgba(18,4,10,.9);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#FFFFFF;font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;box-shadow:0 10px 34px rgba(0,0,0,.4)}
-#logoTool .lt-tag{font-size:9px;letter-spacing:.3em;color:var(--accent);padding:0 4px}
-#logoTool .lt-btn{display:inline-block;padding:9px 14px;cursor:pointer;border-radius:1px;border:1px solid rgba(255,255,255,.3);color:#FFFFFF;background:transparent;font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
-#logoTool .lt-btn:hover{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
-#logoTool .lt-upload{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
-#logoTool .lt-upload:hover{background:var(--deep);border-color:var(--deep);color:#FFFFFF}
-#logoTool .lt-info{max-width:min(220px,36vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.72;font-size:9.5px;letter-spacing:.12em;text-transform:none;color:#FFFFFF}
-@media(max-width:520px){#logoTool{gap:6px;padding:7px 8px}#logoTool .lt-info{display:none}}
-@media(max-width:700px){.note{max-width:100%}.p h3{font-size:clamp(36px,11vw,84px)}.p h3.long{font-size:clamp(26px,7.4vw,64px)}.idea-foot{flex-direction:column;gap:8px;text-align:center}.idea-foot span + span:before{display:none}.endinner{padding-top:52vh;padding-bottom:20vh}.sf-links{grid-template-columns:1fr 1fr}.k{top:14vh;font-size:clamp(16px,4vw,24px);letter-spacing:.15em}.k:before,.k:after{flex:0 0 20px}.p-img{top:19vh;width:min(30vh,74vw,360px)}.p-img.rot{top:18vh;width:min(36vh,82vw,420px)}.p-img.drink{top:17vh;width:min(42vh,88vw,500px)}.p.poster .p-img img{object-position:center 42%}.p.poster .p-copy{padding-bottom:3vh}}
-@media(hover:none),(pointer:coarse){#cur{display:none}}
 </style>
 </head>
 <body>
@@ -270,7 +260,7 @@ section{position:relative;z-index:1}
 
 <nav>
   <a class="logo" href="#top" aria-label="Hotel Bostan">
-    <img id="navLogo" src="logo.png" alt="Hotel Bostan"
+    <img id="navLogo" src="bostan_logo.png" alt="Hotel Bostan"
          onerror="this.classList.add('is-hidden');var t=this.parentNode.querySelector('.logo-text');if(t)t.classList.add('is-on');">
     <span class="logo-text" aria-hidden="true">Hotel Bostan</span>
   </a>
@@ -420,7 +410,7 @@ section{position:relative;z-index:1}
   <div class="sf-inner">
     <div>
       <a href="#top" class="sf-brand" aria-label="Hotel Bostan">
-        <img src="logo.png" alt="" onerror="this.style.display='none';var f=this.parentNode.querySelector('.sf-brand-fallback');if(f)f.style.display='block';">
+        <img src="bostan_logo.png" alt="" onerror="this.style.display='none';var f=this.parentNode.querySelector('.sf-brand-fallback');if(f)f.style.display='block';">
         <span class="sf-brand-fallback" aria-hidden="true">Hotel Bostan</span>
       </a>
       <div class="sf-social">
@@ -467,22 +457,6 @@ section{position:relative;z-index:1}
   </div>
   <div class="sf-powered">.Powered by Santinopole Digital.</div>
 </footer>
-
-<!-- ======== TEMPORARY LOGO TESTER (remove before launch) ======== -->
-<div id="logoTool" role="region" aria-label="Temporary logo tester">
-  <span class="lt-tag">Temp</span>
-  <label class="lt-btn lt-upload" for="logoUpload">Upload logo</label>
-  <input id="logoUpload" type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp,image/avif" hidden>
-  <button class="lt-btn lt-reset" type="button" id="logoReset">Reset</button>
-  <span class="lt-info" id="logoInfo">logo.png</span>
-  
-  <div style="display:flex; align-items:center; gap:10px; margin-left:10px; border-left:1px solid rgba(255,255,255,.2); padding-left:15px;">
-    <span class="lt-tag" style="color:#A19836">Footer BG</span>
-    <input type="text" id="footerColorInput" placeholder="#A19836" value="#A19836" style="padding:6px; width:75px; font-family:monospace; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); color:#fff; border-radius:2px; font-size:11px;">
-    <button class="lt-btn" id="footerColorApply" style="padding:6px 12px;">Apply</button>
-    <button class="lt-btn" id="footerColorReset" style="padding:6px 12px;">Reset</button>
-  </div>
-</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -595,52 +569,6 @@ setTimeout(fitPanels,500);
 
 <script>
 (function newsForm(){var f=document.getElementById('newsForm');var msg=document.getElementById('newsMsg');var input=document.getElementById('newsEmail');if(!f) return;f.addEventListener('submit',function(e){e.preventDefault();var v=(input.value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.textContent='Please enter a valid email.';msg.classList.add('on','err');return;}msg.classList.remove('err');msg.textContent='Thank you — we\'ll write when the kitchen changes.';msg.classList.add('on');input.value='';});})();
-</script>
-
-<script>
-(function logoTester(){
-  var input=document.getElementById('logoUpload'),navImg=document.getElementById('navLogo'),info=document.getElementById('logoInfo'),reset=document.getElementById('logoReset');
-  if(!input||!navImg) return;
-  var sfImgs=document.querySelectorAll('.sf-brand img');
-  var original=navImg.getAttribute('src')||'logo.png',objectUrl=null;
-  function setSrc(src,isCustom){
-    navImg.classList.remove('is-hidden');
-    var txt=navImg.parentNode.querySelector('.logo-text');
-    if(txt) txt.classList.remove('is-on');
-    navImg.src=src;
-    sfImgs.forEach(function(i){
-      i.style.display='';
-      var f=i.parentNode.querySelector('.sf-brand-fallback');
-      if(f) f.style.display='none';
-      i.src=src;
-    });
-  }
-  input.addEventListener('change',function(){var f=input.files&&input.files[0];if(!f) return;if(objectUrl) URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);setSrc(objectUrl,true);info.textContent=f.name;});
-  reset.addEventListener('click',function(){if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}input.value='';setSrc(original,false);info.textContent=original;});
-  window.__setLogo=setSrc;
-})();
-
-(function footerColorTester(){
-  var input = document.getElementById('footerColorInput');
-  var applyBtn = document.getElementById('footerColorApply');
-  var resetBtn = document.getElementById('footerColorReset');
-  var footer = document.querySelector('.site-footer');
-  if(!input || !footer) return;
-  function applyColor(){
-    var val = input.value.trim();
-    if(/^#([0-9A-F]{3}){1,2}$/i.test(val)){
-      footer.style.backgroundColor = val;
-    } else {
-      alert('Please enter a valid hex code (e.g., #A19836)');
-    }
-  }
-  applyBtn.addEventListener('click', applyColor);
-  input.addEventListener('keypress', function(e){ if(e.key === 'Enter') applyColor(); });
-  resetBtn.addEventListener('click', function(){
-    footer.style.backgroundColor = '';
-    input.value = '#A19836';
-  });
-})();
 </script>
 
 <script type="application/ld+json">
